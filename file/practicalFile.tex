@@ -1,0 +1,1987 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\geometry{margin=1in}
+\usepackage{hyperref}
+\usepackage{listings}       % for code
+\usepackage{xcolor}         % for code colors
+\usepackage{setspace}       % optional, for line spacing
+\usepackage{float}
+\usepackage{array}
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+  language=C++,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{green!50!black},
+  stringstyle=\color{red},
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=1,
+  numbersep=5pt,
+  tabsize=2,
+  breaklines=true,
+  showstringspaces=false
+}
+
+
+\begin{document}
+
+\begin{titlepage}
+    \centering  % Everything will be centered now
+
+    % Top text
+    {\huge\bfseries DESIGN AND ANALYSIS OF ALGORITHMS LABORATORY \par}
+    \vspace{1cm}
+    \large PRACTICAL FILE 
+    \vspace{1cm}
+
+    % Main title
+    {\normalsize SUBMITTED IN PARTIAL FULFILMENT OF THE REQUIREMENTS FOR THE AWARD OF THE DEGREE OF \par}
+    \vspace{1cm}
+    {\large\bfseries BACHELOR OF TECHNOLOGY \par}
+    {\large Computer Science and Engineering \par}
+    
+    \vspace{1cm}
+    \includegraphics[height=6cm]{assets/college_logo.png}
+    \vspace{1cm}
+
+    \begin{minipage}[t]{0.45\textwidth}  % left side
+        \raggedright
+        \textbf{Submitted By:} \\
+        Arshdeep Anand \\
+        CRN: 2315025 \\
+        URN: 2302481
+    \end{minipage}
+    \hfill  % horizontal space between minipages
+    \begin{minipage}[t]{0.45\textwidth}  % right side
+        \raggedleft
+        \textbf{Submitted To:} \\
+        Er. Manjot Kaur Gill \\
+        Assistant Professor
+    \end{minipage}          
+    \vfill  % pushes bottom text to bottom
+
+    % Bottom part
+    \small DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING \\
+    {\normalsize\bfseries GURU NANAK DEV ENGINEERING COLLEGE LUDHIANA \par}
+    \small (An Autonomous College Under UGC ACT)
+\end{titlepage}
+
+\clearpage
+\thispagestyle{empty}
+\mbox{}
+\clearpage
+
+
+\begin{center}
+    \Large \textbf{INDEX}
+\end{center}
+\noindent\rule{\textwidth}{0.4pt} % horizontal line under heading
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5} % row height
+\setlength{\tabcolsep}{10pt}      % column spacing
+\begin{tabular}{|c|m{7cm}|c|c|c|}
+    \hline
+    \textbf{SN} & \centering \textbf{Name of the Practical} & \textbf{Page} & \textbf{Date} & \textbf{Remarks} \\
+    \hline
+    1  & Write a program to find out a roll number from college database using Binary Search algorithm. & & & \\
+    \hline
+    2  & Write a program to sort the class roll numbers of your class using Merge Sort algorithm and determine the time required to sort the elements. & & & \\
+    \hline
+    3  & Write a program to sort the university roll numbers of your class using Quick Sort method and determine the time required to sort the elements. & & & \\
+    \hline
+    4  & Write a program to solve 0/1 Knapsack using Greedy algorithm. & & & \\
+    \hline
+    5  & Write a program to find minimum cost to set the phone lines to connect all the cities of your state using Prim's algorithm. & & & \\
+    \hline
+    6  & Write a program to find the minimum cost of connecting all the engineering colleges in your state using Kruskal's algorithm. & & & \\
+    \hline
+    7  & Write a program to find minimum route for a newspaper distributor of your locality using Greedy algorithm. & & & \\
+    \hline
+    8  & Write a program to find shortest path from your home to college using Dijkstra's algorithm. & & & \\
+    \hline
+    9  & Write a program to find shortest path from your home to college using Bellman Ford algorithm. & & & \\
+    \hline
+    10 & Write a program to solve 0/1 Knapsack using Dynamic Programming. & & & \\
+    \hline
+\end{tabular}
+
+\begin{tabular}{|c|m{7cm}|c|c|c|}
+    \hline
+    \textbf{SN} & \centering \textbf{Name of the Practical} & \textbf{Page} & \textbf{Date} & \textbf{Remarks} \\
+    \hline
+    11 & Write a program to find the shortest path of the multistage graph using Dynamic Programming. & & & \\
+    \hline
+    12 & Write a program to find minimum distance between different cities of your state using Floyd-Warshall algorithm. & & & \\
+    \hline
+    13 & Write a program to find the solution to the 8-Queens problem using Backtracking. & & & \\
+    \hline
+    14 & Write a program to solve Subset Sum problem using Backtracking. & & & \\
+    \hline
+    15 & Write a program to use a queue to store nodes and mark them as 'visited' until all its neighbours are marked, implementing BFS algorithm for a graph. & & & \\
+    \hline
+    16 & Write a program to implement the DFS algorithm for a graph. & & & \\
+    \hline
+    17 & Write a program to match a pattern using Brute Force, Rabin-Karp, KMP, and Boyer-Moore algorithms. & & & \\
+    \hline
+
+\end{tabular}
+
+\end{center}
+
+\clearpage
+\begin{center}
+    \Large \underline{\textbf{Practical 1}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to find out a roll number from college database using Binary Search algorithm.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <sstream>
+#include <fstream>
+#include <string>
+#include <chrono>
+using namespace std;
+using namespace std::chrono;
+
+int binarySearch(vector<int>& v, int s, int e, int target) {
+    int mid = (s + e) / 2;
+    while (s <= e) {
+        if (v[mid] > target) {
+            e = mid - 1;
+            mid = (s + e) / 2;
+        } else if (v[mid] < target) {
+            s = mid + 1;
+            mid = (s + e) / 2;
+        } else {
+            return mid;
+        }
+    }
+    return -1;
+}
+
+int main() {
+    int target;
+    cout << "Enter Targeted Value you wanna find = ";
+    cin >> target;
+
+    auto start = high_resolution_clock::now();
+
+    vector<int> v;
+    vector<string> studentDetail;
+    string fileData;
+
+    ifstream in("01_binarySearch/data.csv");
+    if (!in.is_open()) {
+        cout << "Error: Could not open data.csv" << endl;
+        return 1;
+    }
+
+    int lineNo = 0;
+    while (getline(in, fileData)) {
+        stringstream ss(fileData);
+        string cell;
+        vector<string> parts;
+
+        while (getline(ss, cell, ',')) {
+            parts.push_back(cell);
+        }
+
+        for (int i = 1; i < parts.size() && lineNo != 0; i++) {
+            if (i == 1) {
+                int urn = stoi(parts[i]);
+                v.push_back(urn);
+
+                if (urn == target) {
+                    studentDetail = parts;
+                }
+            }
+        }
+
+        lineNo++;
+    }
+
+    int resultantIndex = binarySearch(v, 0, v.size() - 1, target);
+
+    cout << "Required Index = " << resultantIndex << endl;
+    if (!studentDetail.empty()) {
+        cout << "Student Details: \n";
+        cout << "Student Id = " << studentDetail[0] << endl;
+        cout << "Student Name = " << studentDetail[3] << endl;
+        cout << "Student URN = " << studentDetail[1] << endl;
+        cout << "Student CRN = " << studentDetail[2] << endl;
+    }
+
+    auto end = high_resolution_clock::now();
+    auto duration = duration_cast<nanoseconds>(end - start);
+    cout << "Time taken: " << duration.count() << " ns" << endl;
+
+    return 0;
+}
+\end{lstlisting}
+
+
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\vfill
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./assets/1.1.png}
+\end{figure}
+\vfill
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+    \Large \underline{\textbf{Practical 2}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to sort the class roll numbers of your class using Merge Sort algorithm and determine the time required to sort the elements.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include<iostream>
+#include<vector>
+#include<fstream>
+#include<sstream>
+#include<string>
+using namespace std;
+void merge(vector<int>& v,int s,int mid,int e){
+  vector<int> temp;
+  int i=s,j=mid+1;
+  while(i<=mid && j<=e){
+    if(v[i]<v[j]){
+      temp.push_back(v[i]);
+      i++;
+    }
+    else{
+      temp.push_back(v[j]);
+      j++;
+    }
+  }
+  while(i<=mid){
+    temp.push_back(v[i]);
+    i++;
+  }
+  while(j<=e){
+    temp.push_back(v[j]);
+    j++;
+  }
+  for(int i=0;i<temp.size();i++){
+    v[i+s]=temp[i];
+  } 
+}
+void mergeSort(vector<int>& v,int s,int e){
+  if(s<e){
+    int mid=s+(e-s)/2;
+    mergeSort(v,s,mid);
+    mergeSort(v,mid+1,e);
+    merge(v,s,mid,e);
+  }
+}
+int main(){
+  vector<int> v;
+  vector<string> studentDetail;
+  string fileData;
+
+  ifstream in("02_mergeSort/data.csv");
+
+  if (!in.is_open()) {
+    cout << "Error: Could not open data.csv" << endl;
+    return 1;
+  }
+
+  int lineNo = 0;
+  while(getline(in,fileData)){
+    stringstream ss(fileData);
+    string cell;
+    vector<string> parts;
+
+    while (getline(ss, cell, ',')) {
+      parts.push_back(cell);
+    }
+
+    for(int i=1;i<parts.size() && lineNo!=0;i++){
+      if(i==1){
+        int urn = stoi(parts[i]);
+        v.push_back(urn);
+      }
+    }
+    lineNo++;
+  }
+
+  cout<<"\n\nArray Before Sorting = ";
+  for(int i=0;i<v.size();i++){
+    cout<<v[i]<<" ";
+  }
+  mergeSort(v,0,v.size()-1);
+
+  cout<<"\n\nArray After Sorting = ";
+  for(int i=0;i<v.size();i++){
+    cout<<v[i]<<" ";
+  }
+
+  cout<<"\n\n";
+
+  return 0;
+}
+\end{lstlisting}
+
+\clearpage
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{./assets/2.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+    \Large \underline{\textbf{Practical 3}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to sort the university roll numbers of your class using Quick Sort method and determine the time required to sort the elements.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <chrono>
+using namespace std;
+using namespace std::chrono;
+
+int partition(vector<int> &v, int low, int high){
+  int pivot = v[high];
+  int i = low - 1;
+
+  for (int j = low; j < high; j++){
+    if (v[j] < pivot){
+      i++;
+      swap(v[i], v[j]);
+    }
+  }
+  swap(v[i + 1], v[high]);
+  return i + 1;
+}
+
+void quickSort(vector<int> &v, int low, int high){
+  if (low < high){
+    int pi = partition(v, low, high);
+    quickSort(v, low, pi - 1);
+    quickSort(v, pi + 1, high);
+  }
+}
+
+int main(){
+
+  auto start = high_resolution_clock::now();
+
+  vector<int> v;
+  vector<string> studentDetail;
+  string fileData;
+
+  ifstream in("03_quickSort/data.csv");
+  if (!in.is_open()){
+    cout << "Error: Could not open data.csv" << endl;
+    return 1;
+  }
+
+  int lineNo = 0;
+  while (getline(in, fileData)){
+    stringstream ss(fileData);
+    string cell;
+    vector<string> parts;
+
+    while (getline(ss, cell, ',')){
+      parts.push_back(cell);
+    }
+
+    for (int i = 1; i < parts.size() && lineNo != 0; i++){
+      if (i == 1){
+        int urn = stoi(parts[i]);
+        v.push_back(urn);
+      }
+    }
+    lineNo++;
+  }
+  in.close();
+
+  cout << "\n\nArray Before Sorting = ";
+  for (int i = 0; i < v.size(); i++){
+    cout << v[i] << " ";
+  }
+
+  quickSort(v, 0, v.size() - 1);
+
+  cout << "\n\nArray After Sorting = ";
+  for (int i = 0; i < v.size(); i++){
+    cout << v[i] << " ";
+  }
+
+  cout << "\n\n";
+
+  auto end = high_resolution_clock::now();
+  auto duration = duration_cast<nanoseconds>(end - start);
+  cout << "Time taken: " << duration.count() << " ns\n\n";
+
+  return 0;
+}
+
+\end{lstlisting}
+
+\clearpage
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{./assets/3.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+    \Large \underline{\textbf{Practical 4}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to solve 0/1 Knapsack using Greedy algorithm.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+struct Item {
+  int weight;
+  int profit;
+  double ratio;
+};
+
+bool compare(Item a, Item b) {
+  return a.ratio > b.ratio;
+}
+
+int main() {
+  int n, capacity;
+
+  cout << "\n\nEnter number of objects = ";
+  cin >> n;
+
+  cout << "Enter size of knapsack = ";
+  cin >> capacity;
+
+  vector<pair<int, int>> items;
+  vector<Item> detailedItems;
+
+  cout << "\nEnter profit and weight for each object = \n";
+  for (int i = 0; i < n; i++) {
+    int weight,profit;
+    cout << "Object: "<<i+1<<endl;
+    cout<<"Weight = ";
+    cin>>weight;
+    cout<<"Profit = ";
+    cin>>profit;
+    items.push_back({weight,profit});
+    cout<<endl;
+
+    Item it;
+    it.weight = weight;
+    it.profit = profit;
+    it.ratio = (double)profit / weight;
+    detailedItems.push_back(it);
+  }
+
+  sort(detailedItems.begin(), detailedItems.end(), compare);
+
+  float totalWeight=0;
+  float totalProfit=0;
+  float weightLeftInBag=capacity;
+
+  cout << "\nSolution based on profit/weight ratio (Greedy Approch) ->\n";
+
+  for(int i=0;i<detailedItems.size();i++){
+    if(weightLeftInBag!=0){
+
+      if(weightLeftInBag-detailedItems[i].weight>0){
+        totalProfit+=detailedItems[i].profit;
+        totalWeight+=detailedItems[i].weight;
+        weightLeftInBag-=detailedItems[i].weight;
+      }
+      else{
+        totalProfit+=((weightLeftInBag/detailedItems[i].weight)*detailedItems[i].profit);
+        totalWeight+=weightLeftInBag;
+        weightLeftInBag=0;
+      }
+    }
+  }
+
+  cout << "\nTotal Profit = " << totalProfit << "\n\n";
+
+  return 0;
+}
+
+
+\end{lstlisting}
+
+\clearpage
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{./assets/4.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+    \Large \underline{\textbf{Practical 5}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to find minimum cost to set the phone lines to connect all the cities of your state using Prim's algorithm
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <climits>
+using namespace std;
+
+int minKey(vector<int> &key, vector<bool> &mstSet, int n){
+  int min = INT_MAX, min_index;
+  for (int v = 0; v < n; v++){
+    if (!mstSet[v] && key[v] < min){
+      min = key[v];
+      min_index = v;
+    }
+  }
+  return min_index;
+}
+
+void printMST(vector<int> &parent, vector<vector<int>> &graph, int n){
+  int totalCost = 0;
+  cout << "\nEdges in Minimum Spanning Tree (MST):\n";
+  cout << "City1\tCity2\tCost\n";
+  for (int i = 1; i < n; i++){
+    cout << parent[i] + 1 << "\t" << i + 1 << "\t" << graph[i][parent[i]] << endl;
+    totalCost += graph[i][parent[i]];
+  }
+  cout << "\nMinimum Total Cost to Connect All Cities = " << totalCost << endl;
+}
+
+void primMST(vector<vector<int>> &graph, int n){
+  vector<int> parent(n);
+  vector<int> key(n, INT_MAX);
+  vector<bool> mstSet(n, false);
+
+  key[0] = 0;
+  parent[0] = -1;
+
+  for (int count = 0; count < n - 1; count++){
+    int u = minKey(key, mstSet, n);
+    mstSet[u] = true;
+
+    for (int v = 0; v < n; v++){
+      if (graph[u][v] && !mstSet[v] && graph[u][v] < key[v]){
+        parent[v] = u;
+        key[v] = graph[u][v];
+      }
+    }
+  }
+
+  printMST(parent, graph, n);
+}
+
+int main(){
+  int n, e;
+  cout << "\n\nEnter number of cities: ";
+  cin >> n;
+
+  cout << "Enter number of connections: ";
+  cin >> e;
+
+  vector<vector<int>> graph(n, vector<int>(n, 0));
+
+  cout << "\nEnter connection details (City1 City2 Cost):\n";
+  for (int i = 0; i < e; i++){
+    int u, v, cost;
+    cin >> u >> v >> cost;
+    u--;
+    v--;
+    graph[u][v] = cost;
+    graph[v][u] = cost;
+  }
+
+  primMST(graph, n);
+
+  cout<<"\n\n";
+  return 0;
+}
+\end{lstlisting}
+
+\clearpage
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{./assets/5.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+    \Large \underline{\textbf{Practical 6}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to find the minimum cost of connecting all the engineering colleges in your state
+using Kruskal's algorithm.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+struct Edge {
+  int u, v, cost;
+};
+
+bool compare(Edge a, Edge b) {
+  return a.cost < b.cost;
+}
+
+int findParent(int node, vector<int>& parent) {
+  if (parent[node] == node)
+    return node;
+  return parent[node] = findParent(parent[node], parent);
+}
+
+void unionSet(int u, int v, vector<int>& parent, vector<int>& rank) {
+  int pu = findParent(u, parent);
+  int pv = findParent(v, parent);
+
+  if (rank[pu] < rank[pv])
+    parent[pu] = pv;
+  else if (rank[pu] > rank[pv])
+    parent[pv] = pu;
+  else {
+    parent[pv] = pu;
+    rank[pu]++;
+  }
+}
+
+void kruskalMST(vector<Edge>& edges, int n) {
+  sort(edges.begin(), edges.end(), compare);
+
+  vector<int> parent(n);
+  vector<int> rank(n, 0);
+
+  for (int i = 0; i < n; i++)
+    parent[i] = i;
+
+  vector<Edge> result;
+  int totalCost = 0;
+
+  for (auto edge : edges) {
+    int pu = findParent(edge.u, parent);
+    int pv = findParent(edge.v, parent);
+
+    if (pu != pv) {
+      result.push_back(edge);
+      totalCost += edge.cost;
+      unionSet(pu, pv, parent, rank);
+    }
+  }
+
+  cout << "\nConnections included in the Minimum Spanning Tree:\n";
+  cout << "College1\tCollege2\tCost\n";
+  for (auto edge : result) {
+    cout << edge.u + 1 << "\t\t" << edge.v + 1 << "\t\t" << edge.cost << endl;
+  }
+
+  cout << "\nMinimum Total Cost to Connect All Colleges = " << totalCost << endl;
+}
+
+int main() {
+  int n, e;
+  cout << "\n\nEnter number of colleges: ";
+  cin >> n;
+
+  cout << "Enter number of possible connections: ";
+  cin >> e;
+
+  vector<Edge> edges(e);
+  cout << "\nEnter connection details (College1 College2 Cost):\n";
+  for (int i = 0; i < e; i++) {
+    cin >> edges[i].u >> edges[i].v >> edges[i].cost;
+    edges[i].u--;
+    edges[i].v--;
+  }
+
+  kruskalMST(edges, n);
+  cout<<"\n\n";
+  return 0;
+}
+
+\end{lstlisting}
+
+\clearpage
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{./assets/6.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+  \Large \underline{\textbf{Practical 7}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to find minimum route for a newspaper distributer of your locality using Greedy algorithm.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include<iostream>
+#include<vector>
+#include<limits>
+using namespace std;
+
+int findMinDistanceCity(vector<bool>& visited, vector<vector<int>>& cost, int currentCity) {
+  int n = cost.size();
+  int minCost = INT_MAX, nextCity = -1;
+  for (int i = 0; i < n; i++) {
+    if (!visited[i] && cost[currentCity][i] < minCost && cost[currentCity][i] != 0) {
+      minCost = cost[currentCity][i];
+      nextCity = i;
+    }
+  }
+  return nextCity;
+}
+
+int main() {
+  int n;
+  cout << "\n\nEnter number of localities: ";
+  cin >> n;
+
+  vector<vector<int>> cost(n, vector<int>(n));
+  cout << "Enter cost matrix:\n";
+  for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+      cin >> cost[i][j];
+    }
+  }
+
+  int start;
+  cout << "Enter starting locality (1-" << n << "): ";
+  cin >> start;
+  start--;
+
+  vector<bool> visited(n, false);
+  int totalCost = 0;
+  int currentCity = start;
+  visited[currentCity] = true;
+
+  cout << "\nRoute: " << currentCity + 1;
+
+  for (int i = 1; i < n; i++) {
+    int nextCity = findMinDistanceCity(visited, cost, currentCity);
+    if (nextCity == -1) break;
+    visited[nextCity] = true;
+    totalCost += cost[currentCity][nextCity];
+    currentCity = nextCity;
+    cout << " -> " << currentCity + 1;
+  }
+
+  totalCost += cost[currentCity][start];
+  cout << " -> " << start + 1;
+  cout << "\n\nMinimum total distance = " << totalCost << "\n\n";
+  return 0;
+}
+\end{lstlisting}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{./assets/7.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+  \Large \underline{\textbf{Practical 8}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to find shortest path from your home to college using Dijkstra's algorithm.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include<iostream>
+#include<vector>
+#include<limits>
+using namespace std;
+
+int findMinDistance(vector<int>& dist, vector<bool>& visited) {
+  int minDist = INT_MAX, minIndex = -1;
+  for (int i = 0; i < dist.size(); i++) {
+    if (!visited[i] && dist[i] <= minDist) {
+      minDist = dist[i];
+      minIndex = i;
+    }
+  }
+  return minIndex;
+}
+
+int main() {
+  int n;
+  cout << "\n\nEnter number of places (including home and college): ";
+  cin >> n;
+
+  vector<vector<int>> cost(n, vector<int>(n));
+  cout << "Enter adjacency matrix (0 if no direct path):\n";
+  for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+      cin >> cost[i][j];
+    }
+  }
+
+  int start, end;
+  cout << "Enter starting place (home) index (1-" << n << "): ";
+  cin >> start;
+  cout << "Enter destination place (college) index (1-" << n << "): ";
+  cin >> end;
+  start--; end--;
+
+  vector<int> dist(n, INT_MAX);
+  vector<int> parent(n, -1);
+  vector<bool> visited(n, false);
+  dist[start] = 0;
+
+  for (int count = 0; count < n-1; count++) {
+    int u = findMinDistance(dist, visited);
+    if (u == -1) break;
+    visited[u] = true;
+
+    for (int v = 0; v < n; v++) {
+      if (!visited[v] && cost[u][v] != 0 && dist[u] != INT_MAX 
+          && dist[u] + cost[u][v] < dist[v]) {
+        dist[v] = dist[u] + cost[u][v];
+        parent[v] = u;
+      }
+    }
+  }
+
+  vector<int> path;
+  for (int v = end; v != -1; v = parent[v]) {
+    path.insert(path.begin(), v);
+  }
+
+  cout << "\nShortest path from home to college: ";
+  for (int i = 0; i < path.size(); i++) {
+    cout << path[i] + 1;
+    if (i != path.size()-1) cout << " -> ";
+  }
+
+  cout << "\nMinimum distance = " << dist[end] << "\n\n";
+  return 0;
+}
+
+\end{lstlisting}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{./assets/8.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+  \Large \underline{\textbf{Practical 9}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to find shortest path from your home to college using Bellman-Ford algorithm
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <limits>
+using namespace std;
+
+struct Edge {
+  int u, v, w;
+};
+
+int main() {
+  int n, e;
+  cout << "\n\nEnter number of places: ";
+  cin >> n;
+  cout << "Enter number of edges (direct paths): ";
+  cin >> e;
+
+  vector<Edge> edges(e);
+  cout << "Enter each edge as: start_place end_place weight\n";
+  for (int i = 0; i < e; i++) {
+    cin >> edges[i].u >> edges[i].v >> edges[i].w;
+    edges[i].u--; edges[i].v--; // convert to 0-based index
+  }
+
+  int start, end;
+  cout << "Enter starting place index (home) (1-" << n << "): ";
+  cin >> start;
+  cout << "Enter destination place index (college) (1-" << n << "): ";
+  cin >> end;
+  start--; end--;
+
+  vector<int> dist(n, INT_MAX);
+  vector<int> parent(n, -1);
+  dist[start] = 0;
+
+  for (int i = 0; i < n - 1; i++) {
+    for (auto &edge : edges) {
+      if (dist[edge.u] != INT_MAX && dist[edge.u] + edge.w < dist[edge.v]) {
+        dist[edge.v] = dist[edge.u] + edge.w;
+        parent[edge.v] = edge.u;
+      }
+    }
+  }
+
+  // Check for negative weight cycles
+  for (auto &edge : edges) {
+    if (dist[edge.u] != INT_MAX && dist[edge.u] + edge.w < dist[edge.v]) {
+      cout << "Graph contains a negative weight cycle!\n";
+      return 0;
+    }
+  }
+
+  vector<int> path;
+  for (int v = end; v != -1; v = parent[v]) {
+    path.insert(path.begin(), v);
+  }
+
+  cout << "\nShortest path from home to college: ";
+  for (int i = 0; i < path.size(); i++) {
+    cout << path[i] + 1;
+    if (i != path.size() - 1) cout << " -> ";
+  }
+  cout << "\nMinimum distance = " << dist[end] << "\n\n";
+
+  return 0;
+}
+\end{lstlisting}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{./assets/9.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+  \Large \underline{\textbf{Practical 10}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to solve 0/1 knapsack using dynamic programming
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+  int n, capacity;
+
+  cout << "\n\nEnter number of objects = ";
+  cin >> n;
+
+  cout << "Enter size of knapsack = ";
+  cin >> capacity;
+
+  vector<int> weight(n), profit(n);
+
+  cout << "\nEnter weight and profit for each object = \n";
+  for (int i = 0; i < n; i++) {
+    cout << "Object: " << i + 1 << endl;
+    cout << "Weight = ";
+    cin >> weight[i];
+    cout << "Profit = ";
+    cin >> profit[i];
+    cout << endl;
+  }
+
+  vector<vector<int>> dp(n + 1, vector<int>(capacity + 1, 0));
+
+  for (int i = 1; i <= n; i++) {
+    for (int w = 1; w <= capacity; w++) {
+      if (weight[i - 1] <= w)
+        dp[i][w] = max(profit[i - 1] + dp[i - 1][w - weight[i - 1]], dp[i - 1][w]);
+      else
+        dp[i][w] = dp[i - 1][w];
+    }
+  }
+
+  cout << "\nSolution using Dynamic Programming ->\n";
+  cout << "Maximum Profit = " << dp[n][capacity] << "\n";
+
+  // To find items included
+  int w = capacity;
+  cout << "Objects included (index 1-based): ";
+  for (int i = n; i > 0 && w > 0; i--) {
+    if (dp[i][w] != dp[i - 1][w]) {
+      cout << i << " ";
+      w -= weight[i - 1];
+    }
+  }
+  cout << "\n\n";
+
+  return 0;
+}
+\end{lstlisting}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{./assets/10.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+  \Large \underline{\textbf{Practical 11}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to find the shortest path of the multistage graph using dynamic programming
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <climits>
+using namespace std;
+
+struct Edge {
+  int u, v, cost;
+};
+
+void forward() {
+  int n, e, stages;
+  cout << "\nFORWARD APPROACH:\n";
+  cout << "Enter number of vertices: ";
+  cin >> n;
+  cout << "Enter number of edges: ";
+  cin >> e;
+  cout << "Enter number of stages: ";
+  cin >> stages;
+
+  vector<Edge> edges(e);
+  cout << "\nEnter edges (source destination cost):\n";
+  for (int i = 0; i < e; i++)
+    cin >> edges[i].u >> edges[i].v >> edges[i].cost;
+
+  vector<int> stage(n + 1);
+  cout << "\nEnter stage number for each vertex (1 to " << stages << "):\n";
+  for (int i = 1; i <= n; i++) {
+    cout << "Vertex " << i << ": ";
+    cin >> stage[i];
+  }
+
+  vector<int> cost(n + 1, INT_MAX);
+  vector<int> nextVertex(n + 1, -1);
+
+  cost[1] = 0; // source node (stage 1)
+
+  for (int s = 1; s <= stages; s++) {
+    for (auto &edge : edges) {
+      if (stage[edge.u] == s) {
+        if (cost[edge.v] > cost[edge.u] + edge.cost) {
+          cost[edge.v] = cost[edge.u] + edge.cost;
+          nextVertex[edge.u] = edge.v;
+        }
+      }
+    }
+  }
+
+  cout << "\nMinimum cost from source to each vertex:\n";
+  for (int i = 1; i <= n; i++)
+    cout << "Vertex " << i << " -> Cost: " << (cost[i] == INT_MAX ? -1 : cost[i]) << endl;
+
+  cout << "\nShortest path from source (1) to destination (" << n << "): ";
+  int cur = 1;
+  cout << cur;
+  while (nextVertex[cur] != -1) {
+    cout << " -> " << nextVertex[cur];
+    cur = nextVertex[cur];
+  }
+  cout << "\nTotal Minimum Cost = " << cost[n] << "\n";
+}
+
+void backward() {
+  int n, e, stages;
+  cout << "\nBACKWARD APPROACH:\n";
+  cout << "Enter number of vertices: ";
+  cin >> n;
+  cout << "Enter number of edges: ";
+  cin >> e;
+  cout << "Enter number of stages: ";
+  cin >> stages;
+
+  vector<Edge> edges(e);
+  cout << "\nEnter edges (source destination cost):\n";
+  for (int i = 0; i < e; i++)
+    cin >> edges[i].u >> edges[i].v >> edges[i].cost;
+
+  vector<int> stage(n + 1);
+  cout << "\nEnter stage number for each vertex (1 to " << stages << "):\n";
+  for (int i = 1; i <= n; i++) {
+    cout << "Vertex " << i << ": ";
+    cin >> stage[i];
+  }
+
+  vector<int> cost(n + 1, INT_MAX);
+  vector<int> nextVertex(n + 1, -1);
+
+  cost[n] = 0; // destination node (last stage)
+
+  for (int s = stages; s >= 1; s--) {
+    for (auto &edge : edges) {
+      if (stage[edge.u] == s) {
+        if (cost[edge.u] > edge.cost + cost[edge.v]) {
+          cost[edge.u] = edge.cost + cost[edge.v];
+          nextVertex[edge.u] = edge.v;
+        }
+      }
+    }
+  }
+
+  cout << "\nMinimum cost from each vertex to destination:\n";
+  for (int i = 1; i <= n; i++)
+    cout << "Vertex " << i << " -> Cost: " << (cost[i] == INT_MAX ? -1 : cost[i]) << endl;
+
+  cout << "\nShortest path from source (1) to destination (" << n << "): ";
+  int cur = 1;
+  cout << cur;
+  while (nextVertex[cur] != -1) {
+    cout << " -> " << nextVertex[cur];
+    cur = nextVertex[cur];
+  }
+  cout << "\nTotal Minimum Cost = " << cost[1] << "\n";
+}
+
+int main() {
+  int choice;
+  cout << "\n\nChoose method:\n1. Forward\n2. Backward\nEnter choice: ";
+  cin >> choice;
+
+  if (choice == 1)
+    forward();
+  else
+    backward();
+  cout<<"\n\n";
+  return 0;
+}
+
+\end{lstlisting}
+
+\clearpage
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{./assets/11.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+  \Large \underline{\textbf{Practical 12}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to find minimum distance between different cities of your state using FloydWarshall algorithm.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <iomanip>
+#include <climits>
+using namespace std;
+
+void floydWarshall() {
+  int n;
+  cout << "\nEnter number of cities: ";
+  cin >> n;
+
+  vector<vector<int>> dist(n, vector<int>(n));
+
+  cout << "\nEnter distance matrix (use 9999 for no direct path):\n";
+  for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+      cin >> dist[i][j];
+    }
+  }
+
+  // Floyd-Warshall Algorithm
+  for (int k = 0; k < n; k++) {
+    for (int i = 0; i < n; i++) {
+      for (int j = 0; j < n; j++) {
+        if (dist[i][k] != 9999 && dist[k][j] != 9999 &&
+            dist[i][j] > dist[i][k] + dist[k][j]) {
+          dist[i][j] = dist[i][k] + dist[k][j];
+        }
+      }
+    }
+  }
+
+  cout << "\nMinimum distance between every pair of cities:\n";
+  cout << setw(3) << " ";
+  for (int i = 0; i < n; i++)
+    cout << setw(3) << "C" << i + 1;
+  cout << "\n";
+
+  for (int i = 0; i < n; i++) {
+    cout << "C" << i + 1 << " ";
+    for (int j = 0; j < n; j++) {
+      if (dist[i][j] == 9999)
+        cout << setw(3) << "INF";
+      else
+        cout << setw(4) << dist[i][j];
+    }
+    cout << "\n";
+  }
+}
+
+int main() {
+  cout << "\n\n=== Floyd-Warshall Algorithm ===\n";
+  floydWarshall();
+  cout<<"\n\n";
+  return 0;
+}
+\end{lstlisting}
+
+\clearpage
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{./assets/12.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+  \Large \underline{\textbf{Practical 13}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to find the solution to the 8 Queen's problem using Backtracking.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void printSolution(const vector<vector<int>> &board, int N) {
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            cout << board[i][j] << " ";
+        }
+        cout << endl;
+    }
+    cout << endl;
+}
+
+bool isSafe(const vector<vector<int>> &board, int row, int col, int N) {
+    int i, j;
+
+    for (i = 0; i < row; i++)
+        if (board[i][col] == 1)
+            return false;
+
+    for (i = row, j = col; i >= 0 && j >= 0; i--, j--)
+        if (board[i][j] == 1)
+            return false;
+
+    for (i = row, j = col; i >= 0 && j < N; i--, j++)
+        if (board[i][j] == 1)
+            return false;
+
+    return true;
+}
+
+bool solveNQueen(vector<vector<int>> &board, int row, int N) {
+    if (row == N)
+        return true;
+
+    for (int col = 0; col < N; col++) {
+
+        if (isSafe(board, row, col, N)) {
+            board[row][col] = 1;
+
+            if (solveNQueen(board, row + 1, N))
+                return true;
+
+            board[row][col] = 0;
+        }
+    }
+
+    return false;
+}
+
+int main() {
+    int N;
+    cout << "Enter the value of N: ";
+    cin >> N;
+
+    vector<vector<int>> board(N, vector<int>(N, 0));
+
+    if (solveNQueen(board, 0, N))
+        printSolution(board, N);
+    else
+        cout << "No solution exists for N = " << N << endl;
+
+    return 0;
+}
+\end{lstlisting}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{./assets/13.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+  \Large \underline{\textbf{Practical 14}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to solve Subset Sum problem using Backtracking.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void printSubset(const vector<int> &subset) {
+    cout << "Subset found: ";
+    for (int num : subset)
+        cout << num << " ";
+    cout << endl;
+}
+
+bool subsetSumUtil(vector<int> &arr, int target, int index,
+                   vector<int> &currentSubset, bool &foundAny) {
+
+    if (target == 0) {
+        printSubset(currentSubset);
+        foundAny = true;
+        return false;
+    }
+
+    if (index >= arr.size() || target < 0)
+        return false;
+
+    currentSubset.push_back(arr[index]);
+    subsetSumUtil(arr, target - arr[index], index + 1,
+                  currentSubset, foundAny);
+
+    currentSubset.pop_back();
+
+    subsetSumUtil(arr, target, index + 1,
+                  currentSubset, foundAny);
+
+    return false;
+}
+
+int main() {
+    int n, target;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    vector<int> arr(n);
+    cout << "Enter the elements:\n";
+    for (int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    cout << "Enter target sum: ";
+    cin >> target;
+
+    vector<int> currentSubset;
+    bool foundAny = false;
+
+    subsetSumUtil(arr, target, 0, currentSubset, foundAny);
+
+    if (!foundAny)
+        cout << "No subset found with sum " << target << endl;
+
+    return 0;
+}
+\end{lstlisting}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{./assets/14.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+  \Large \underline{\textbf{Practical 15}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to use a queue to store the node and mark it as 'visited' until all its neighbours (vertices that are directly connected to it) are marked. Implement this using BFS algorithm for a graph.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
+void BFS(int start, vector<vector<int>> &adj, int n) {
+    vector<bool> visited(n, false);
+    queue<int> q;
+
+    visited[start] = true;
+    q.push(start);
+
+    cout << "BFS Traversal: ";
+
+    while (!q.empty()) {
+        int node = q.front();
+        q.pop();
+        cout << node << " ";
+
+        for (int neighbor : adj[node]) {
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                q.push(neighbor);
+            }
+        }
+    }
+
+    cout << endl;
+}
+
+int main() {
+    int n, edges;
+    
+    cout << "\n\nEnter number of vertices: ";
+    cin >> n;
+
+    cout << "Enter number of edges: ";
+    cin >> edges;
+
+    vector<vector<int>> adj(n);
+
+    cout << "Enter edges (u v):" << endl;
+    for (int i = 0; i < edges; i++) {
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+
+    int start;
+    cout << "Enter starting vertex for BFS: ";
+    cin >> start;
+
+    BFS(start, adj, n);
+    cout<<"\n\n";
+    return 0;
+}
+\end{lstlisting}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{./assets/15.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+  \Large \underline{\textbf{Practical 16}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to implement the DFS (Depth-First Search) algorithm for a graph.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void DFS(int node, vector<vector<int>> &adj, vector<bool> &visited) {
+    visited[node] = true;    
+    cout << node << " ";      
+    for (int neighbor : adj[node]) {
+        if (!visited[neighbor]) {
+            DFS(neighbor, adj, visited);
+        }
+    }
+}
+
+int main() {
+    int n, edges;
+
+    cout << "\n\nEnter number of vertices: ";
+    cin >> n;
+
+    cout << "Enter number of edges: ";
+    cin >> edges;
+
+    vector<vector<int>> adj(n);
+    vector<bool> visited(n, false);
+
+    cout << "Enter edges (u v):" << endl;
+    for (int i = 0; i < edges; i++) {
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u); 
+    }
+
+    int start;
+    cout << "Enter starting vertex for DFS: ";
+    cin >> start;
+
+    cout << "DFS Traversal: ";
+    DFS(start, adj, visited);
+
+    cout <<"\n\n";
+    return 0;
+}
+\end{lstlisting}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{./assets/16.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\begin{center}
+  \Large \underline{\textbf{Practical 17}}\\
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Aim:} Write a program to match the pattern by using Brute Force algorithm, Rabin-Karp algorithm, KMP algorithm and Boyer-Moore algorithm.
+
+\vspace{0.5cm}
+\noindent
+\textbf{Program (C++):}
+
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+using namespace std;
+
+vector<int> bruteForce(string text, string pattern) {
+    vector<int> result;
+    int n = text.size(), m = pattern.size();
+    for (int i = 0; i <= n - m; i++) {
+        int j = 0;
+        while (j < m && text[i + j] == pattern[j]) j++;
+        if (j == m) result.push_back(i);
+    }
+    return result;
+}
+
+vector<int> rabinKarp(string text, string pattern, int prime = 101) {
+    vector<int> result;
+    int n = text.size(), m = pattern.size();
+    int hashText = 0, hashPattern = 0, h = 1, d = 256;
+
+    for (int i = 0; i < m - 1; i++) h = (h * d) % prime;
+    for (int i = 0; i < m; i++) {
+        hashText = (d * hashText + text[i]) % prime;
+        hashPattern = (d * hashPattern + pattern[i]) % prime;
+    }
+
+    for (int i = 0; i <= n - m; i++) {
+        if (hashText == hashPattern) {
+            int j = 0;
+            while (j < m && text[i + j] == pattern[j]) j++;
+            if (j == m) result.push_back(i);
+        }
+        if (i < n - m) {
+            hashText = (d * (hashText - text[i] * h) + text[i + m]) % prime;
+            if (hashText < 0) hashText += prime;
+        }
+    }
+    return result;
+}
+
+vector<int> computeLPS(string pattern) {
+    int m = pattern.size();
+    vector<int> lps(m);
+    int len = 0, i = 1;
+    while (i < m) {
+        if (pattern[i] == pattern[len]) lps[i++] = ++len;
+        else if (len != 0) len = lps[len - 1];
+        else lps[i++] = 0;
+    }
+    return lps;
+}
+
+vector<int> KMP(string text, string pattern) {
+    vector<int> result;
+    int n = text.size(), m = pattern.size();
+    vector<int> lps = computeLPS(pattern);
+    int i = 0, j = 0;
+    while (i < n) {
+        if (text[i] == pattern[j]) { i++; j++; }
+        if (j == m) {
+            result.push_back(i - j);
+            j = lps[j - 1];
+        } else if (i < n && text[i] != pattern[j]) {
+            if (j != 0) j = lps[j - 1];
+            else i++;
+        }
+    }
+    return result;
+}
+
+vector<int> lastOccurrence(string pattern) {
+    vector<int> last(256, -1);
+    for (int i = 0; i < pattern.size(); i++) last[(unsigned char)pattern[i]] = i;
+    return last;
+}
+
+vector<int> boyerMoore(string text, string pattern) {
+    vector<int> result;
+    int n = text.size(), m = pattern.size();
+    vector<int> last = lastOccurrence(pattern);
+
+    int s = 0;
+    while (s <= n - m) {
+        int j = m - 1;
+        while (j >= 0 && pattern[j] == text[s + j]) j--;
+        if (j < 0) {
+            result.push_back(s);
+            s += (s + m < n) ? m - last[text[s + m]] : 1;
+        } else {
+            s += max(1, j - last[text[s + j]]);
+        }
+    }
+    return result;
+}
+
+int main() {
+    string text, pattern;
+
+    cout << "Enter the main text: ";
+    getline(cin, text);
+
+    cout << "Enter the pattern to search: ";
+    getline(cin, pattern);
+
+    vector<int> b = bruteForce(text, pattern);
+    vector<int> r = rabinKarp(text, pattern);
+    vector<int> k = KMP(text, pattern);
+    vector<int> m = boyerMoore(text, pattern);
+
+    cout << "\nBrute Force Matches at indices: ";
+    for (int x : b) cout << x << " ";
+    cout << endl;
+
+    cout << "Rabin-Karp Matches at indices: ";
+    for (int x : r) cout << x << " ";
+    cout << endl;
+
+    cout << "KMP Matches at indices: ";
+    for (int x : k) cout << x << " ";
+    cout << endl;
+
+    cout << "Boyer-Moore Matches at indices: ";
+    for (int x : m) cout << x << " ";
+    cout << endl;
+
+    return 0;
+}
+\end{lstlisting}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Output:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{./assets/17.1.png}
+\end{figure}
+
+
+
+
+
+
+
+
+
+\end{document}
